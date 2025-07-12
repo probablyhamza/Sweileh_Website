@@ -1,0 +1,56 @@
+$brand-dark: var(--brand-dark);
+
+.article-card {
+  background-color: $brand-dark;
+  border-radius: 0.5rem;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    height: 180px;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+
+  .read-more-link {
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+}
+
+.show-all-btn {
+  background-color: #28225e;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 1020px; // roughly the width of 3 cards in row
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #3b3684; // slightly lighter on hover
+    text-decoration: none;
+  }
+}
+

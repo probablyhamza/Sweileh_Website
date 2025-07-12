@@ -1,0 +1,31 @@
+.custom-navbar {
+  background-color: #28225e;
+
+  .nav-link {
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    &:hover {
+      opacity: 0.85;
+      text-decoration: underline;
+    }
+  }
+
+  .btn-outline-light {
+    border-color: #ffffff;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #ffffff;
+      color: #28225e;
+    }
+  }
+
+  .navbar-toggler {
+    border-color: #ffffff;
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+  }
+}

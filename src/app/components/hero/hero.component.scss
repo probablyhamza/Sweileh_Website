@@ -1,0 +1,23 @@
+.hero-section {
+  min-height: 90vh;
+
+  .hero-img {
+    max-width: 300px;
+    height: auto;
+  }
+
+  @media (max-width: 768px) {
+    .hero-img {
+      max-width: 200px;
+    }
+  }
+}
+
+h1, p{
+  color: var(--brand-dark);
+}
+
+.btn-dark {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}

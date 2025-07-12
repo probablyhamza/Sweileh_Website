@@ -1,0 +1,33 @@
+<section class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">
+      {{ lang === 'en' ? 'All Articles' : 'جميع المقالات' }}
+    </h2>
+
+    <div *ngIf="!articles?.length" class="text-center text-muted">
+      {{ lang === 'en' ? 'No articles available' : 'لا توجد مقالات حالياً' }}
+    </div>
+
+    <div *ngIf="articles?.length" class="row g-4">
+      <div class="col-md-4" *ngFor="let article of articles">
+        <div class="card text-white bg-dark border-0 shadow-sm h-100">
+          <img
+            [src]="article.image || 'assets/default-article.png'"
+            class="card-img-top"
+            alt="Article Thumbnail"
+          />
+          <div class="card-body">
+            <h5 class="card-title">{{ article.title }}</h5>
+            <p class="card-text small">
+              {{ article.description }}
+            </p>
+            <a href="#" class="text-light text-decoration-none d-block mt-3">
+              {{ lang === 'en' ? 'Read more' : 'اقرأ المزيد' }} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

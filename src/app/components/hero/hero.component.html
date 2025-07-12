@@ -1,0 +1,46 @@
+<section id="Home" class="hero-section d-flex align-items-center py-5 bg-light">
+  <div class="container">
+    <!-- Arabic layout -->
+    <div class="row align-items-center g-5 flex-row-reverse" *ngIf="lang === 'ar'; else englishLayout">
+      <div class="col-lg-6 text-end">
+        <h1 class="display-4 fw-bold mb-3">
+          {{ heroData?.name?.ar }}
+        </h1>
+        <p class="lead text-muted mb-4">
+          {{ heroData?.bio?.ar }}
+        </p>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img
+          *ngIf="heroData?.profilePic"
+          [src]="heroData.profilePic"
+          alt="صورة العميل"
+          class="img-fluid rounded-circle shadow-lg hero-img"
+        />
+      </div>
+    </div>
+
+    <!-- English layout -->
+    <ng-template #englishLayout>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 text-start">
+          <h1 class="display-4 fw-bold mb-3">
+            {{ heroData?.name?.en }}
+          </h1>
+          <p class="lead text-muted mb-4">
+            {{ heroData?.bio?.en }}
+          </p>
+          
+        </div>
+        <div class="col-lg-6 text-center">
+          <img
+            *ngIf="heroData?.profilePic"
+            [src]="heroData.profilePic"
+            alt="Client Photo"
+            class="img-fluid rounded-circle shadow-lg hero-img"
+          />
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</section>

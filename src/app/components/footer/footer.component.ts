@@ -1,0 +1,26 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { LanguageServiceService } from '../../services/language-service.service';
+
+
+@Component({
+  selector: 'app-footer',
+  imports: [CommonModule],
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.scss'
+})
+export class FooterComponent {
+  constructor(public langService: LanguageServiceService) {}
+  currentYear = new Date().getFullYear();
+
+  get lang(): 'en' | 'ar' {
+    return this.langService.getLang(); // or `currentLang` if it's an observable
+  }
+
+  socialLinks = [
+    { name: 'YouTube', url: 'https://www.youtube.com/@Dr.MSuwaileh', icon: 'bi bi-youtube' },
+    { name: 'Facebook', url: '#', icon: 'bi bi-facebook' },
+    { name: 'Instagram', url: '#', icon: 'bi bi-instagram' },
+    { name: 'WhatsApp', url: '#', icon: 'bi bi-whatsapp' }
+  ];
+}
