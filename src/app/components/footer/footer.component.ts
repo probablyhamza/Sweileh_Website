@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
 import { LanguageServiceService } from '../../services/language-service.service';
 
 
 @Component({
   selector: 'app-footer',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss'
 })
@@ -19,8 +19,8 @@ export class FooterComponent {
 
   socialLinks = [
     { name: 'YouTube', url: 'https://www.youtube.com/@Dr.MSuwaileh', icon: 'bi bi-youtube' },
-    { name: 'Facebook', url: '#', icon: 'bi bi-facebook' },
-    { name: 'Instagram', url: '#', icon: 'bi bi-instagram' },
-    { name: 'WhatsApp', url: '#', icon: 'bi bi-whatsapp' }
+    { name: 'Facebook', url: 'https://www.facebook.com/mohammad.sweileh.12', icon: 'bi bi-facebook' },
+    { name: 'Instagram', url: 'https://www.instagram.com/dr.mohammadsuwaileh/', icon: 'bi bi-instagram' },
+    { name: 'X', url: 'https://x.com/SuwailehDr?t=z92XDVE-yeXxQv-K2bZrgQ&s=08 ', icon: 'bi bi-twitter' }
   ];
 }

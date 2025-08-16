@@ -1,5 +1,9 @@
 $brand-dark: var(--brand-dark);
 
+h2 {
+    color: var(--brand-dark);
+  }
+
 .article-card {
   background-color: $brand-dark;
   border-radius: 0.5rem;
@@ -9,6 +13,8 @@ $brand-dark: var(--brand-dark);
     object-fit: cover;
     height: 180px;
   }
+
+  
 
   .card-body {
     display: flex;

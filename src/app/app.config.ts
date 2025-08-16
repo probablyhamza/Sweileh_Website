@@ -2,11 +2,13 @@ import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } fr
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
-// import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
-// import { getFirestore, provideFirestore } from '@angular/fire/firestore';
-// import { getAuth, provideAuth } from '@angular/fire/auth';
+import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
+import { getFirestore, provideFirestore } from '@angular/fire/firestore';
+import { getAuth, provideAuth } from '@angular/fire/auth';
+import { getStorage, provideStorage } from '@angular/fire/storage';
+
 
 console.log('--- app.config.ts file loaded! ---');
 
@@ -21,10 +23,13 @@ const firebaseConfig = {
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }),
-     provideRouter(routes),  
-    
-      // provideFirebaseApp(() => initializeApp(firebaseConfig)),
-      // provideFirestore(() => getFirestore())
-    
+     provideRouter(routes),
+     provideHttpClient(withFetch()),  
+     provideHttpClient(),
+     provideFirebaseApp(() => initializeApp(firebaseConfig)),
+     
+    provideFirestore(() => getFirestore()),
+    provideAuth(() => getAuth()),
+    provideStorage(() => getStorage())
     ],
 };

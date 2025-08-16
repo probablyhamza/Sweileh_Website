@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
 import { YoutubeService } from '../../services/youtube.service';
 import { LanguageServiceService } from '../../services/language-service.service';
@@ -7,7 +7,7 @@ import { LanguageServiceService } from '../../services/language-service.service'
 
 @Component({
   selector: 'app-videos',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './videos.component.html',
   styleUrl: './videos.component.scss'
 })

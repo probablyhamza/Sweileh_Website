@@ -1,0 +1,36 @@
+.article-editor {
+  max-width: 600px;
+  margin: 0 auto;
+
+  h2, h3 {
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  input, textarea {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  button {
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 1rem;
+    }
+  }
+}
+

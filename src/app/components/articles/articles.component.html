@@ -5,49 +5,53 @@
       <h2 class="fw-bold text-center mb-4">{{ lang === 'en' ? heading.en : heading.ar }}</h2>
     </div>
 
-    <div *ngIf="!articles?.length" class="text-center text-muted">
-      {{ lang === 'en' ? 'No articles available' : 'لا توجد مقالات حالياً' }}
-    </div>
+    <!-- Wait for async articles -->
+    <ng-container *ngIf="(articles$ | async) as articles">
+      <!-- No Articles -->
+      <div *ngIf="articles.length === 0" class="text-center text-muted">
+        {{ lang === 'en' ? 'No articles available' : 'لا توجد مقالات حالياً' }}
+      </div>
 
-    <!-- Articles Grid -->
-    <div *ngIf="articles?.length" class="row g-4">
-      <div class="col-md-4" *ngFor="let article of articles">
-        <div class="card h-100 border-0 text-white article-card">
-          <!-- Thumbnail -->
-          <img
-            [src]="article.image ? article.image : 'default_image.png'"
-            class="card-img-top"
-            alt="article image"
-          />
+      <!-- Articles Grid -->
+      <div *ngIf="articles.length" class="row g-4">
+        <div class="col-md-4" *ngFor="let article of articles">
+          <div class="card h-100 border-0 text-white article-card">
+            <!-- Thumbnail -->
+            <img
+              [src]="'default_image.png'"
+              class="card-img-top"
+              alt="article image"
+            />
+            <!-- Content -->
+            <div class="card-body d-flex flex-column" [class.text-end]="lang === 'ar'">
+              <h5 class="card-title">{{ article.title[lang] }}</h5>
+              <p class="card-text flex-grow-1">{{ article.excerpt[lang] }}</p>
 
-          <!-- Content -->
-          <div class="card-body d-flex flex-column" [class.text-end]="lang === 'ar'">
-            <h5 class="card-title">
-  {{ article.title[lang] }}
-</h5>
+              <!-- PDF Download Link -->
+              <!-- <a
+                *ngIf="article.pdfUrl"
+                [href]="article.pdfUrl"
+                class="read-more-link mt-3"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ lang === 'en' ? 'View File' : 'عرض الملف' }} →
+              </a> -->
+              <a  *ngIf="article.pdfUrl" [href]="article.pdfUrl" class="read-more-link mt-3" download target="_blank" rel="noopener noreferrer">
+                  {{ lang === 'en' ? 'View Article' : 'تحميل الملف' }}
+              </a>
 
-<p class="card-text flex-grow-1">
-  {{ article.excerpt[lang] }}
-</p>
-
-<a
-              [href]="article.file"
-              class="read-more-link mt-3"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ lang === 'en' ? 'View File' : 'عرض الملف' }} →
-            </a>
-
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div *ngIf="articles?.length" class="text-center mt-4">
-      <a routerLink="/articles" class="btn show-all-btn fw-semibold text-white text-center">
-        {{ lang === 'en' ? 'Show All' : 'عرض الكل' }}
-      </a>
-    </div>
+      <!-- Show All Button -->
+      <div *ngIf="articles.length" class="text-center mt-5">
+        <a routerLink="/articles" class="btn show-all-btn fw-semibold text-white">
+          {{ lang === 'en' ? 'Show All' : 'عرض الكل' }}
+        </a>
+      </div>
+    </ng-container>
   </div>
 </section>

@@ -2,7 +2,7 @@
   <div class="container">
     <!-- Logo -->
     <a class="navbar-brand fw-bold fs-4 text-dark" href="#">
-      <img src="sweileh-logo.png" alt="Logo" height="32" class="me-2" />
+      <img src="sweileh-logo.png" alt="Logo" height="42" class="me-2" />
       
     </a>
 
@@ -10,8 +10,8 @@
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-      <ul class="navbar-nav gap-3">
+    <div class="collapse navbar-collapse justify-content-end align-items-center" id="navbarNav">
+      <ul class="navbar-nav gap-3 d-flex align-items-center gap-3">
         <!-- <li class="nav-item">
   <a class="nav-link" (click)="scrollToSection('home')">{{ currentLang === 'en' ? 'Home' : 'الرئيسية' }}</a>
 </li> -->
@@ -22,7 +22,7 @@
           <a class="nav-link" (click)="scrollToSection('videos')">{{ currentLang === 'en' ? 'Videos' : 'مقاطع الفيديو' }}</a>
         </li>
         <li class="nav-item">
-          <button class="btn btn-outline-light btn-sm" (click)="switchLang()">
+          <button class="btn btn-outline-light btn-sm align-middle" (click)="switchLang()">
             {{ currentLang === 'en' ? 'العربية' : 'English' }}
           </button>
         </li>

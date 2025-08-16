@@ -1,4 +1,51 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@700&family=Inter:wght@400;600&family=Poppins:wght@600;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap');
+
+
 :root {
   --brand-dark: #28225e;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #222;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', serif;
+  font-weight: 600;
+}
+
+a, button, input, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+
+/* ======== ARABIC / RTL ======== */
+
+[dir="rtl"] body,
+html[lang="ar"] body {
+  font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+[dir="rtl"] h1, 
+[dir="rtl"] h2, 
+[dir="rtl"] h3,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  font-family: 'Tajawal', serif;
+  font-weight: 700;
+}
+
+[dir="rtl"] a,
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] button,
+html[lang="ar"] a,
+html[lang="ar"] input,
+html[lang="ar"] textarea,
+html[lang="ar"] button {
+  font-family: 'Noto Kufi Arabic', sans-serif;
 }

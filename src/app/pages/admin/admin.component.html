@@ -1,0 +1,20 @@
+<div class="container py-4">
+  <h2 class="mb-4 text-center">Admin Dashboard</h2>
+
+  <!-- Hero Editing Section -->
+  <div class="card p-4 mb-4 shadow-sm">
+    <h4 class="mb-3">Edit Hero Section</h4>
+    <app-admin-hero-editor></app-admin-hero-editor>
+  </div>
+
+  <!-- Placeholder for other sections like Articles -->
+  <div class="card p-4 mt-4">
+    <h4>Edit Articles</h4>
+  </div> 
+  <app-admin-article-editor></app-admin-article-editor>
+</div>
+
+<div class="text-center mt-4 mb-4">
+  <button (click)="authService.logout()" class="btn show-all-btn fw-semibold text-white">Logout</button>
+
+</div>

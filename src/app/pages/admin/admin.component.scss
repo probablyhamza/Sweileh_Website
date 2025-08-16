@@ -1,0 +1,14 @@
+.show-all-btn {
+  background-color: #28225e;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  max-width: 1020px; // roughly the width of 3 cards in row
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #3b3684; // slightly lighter on hover
+    text-decoration: none;
+  }
+}

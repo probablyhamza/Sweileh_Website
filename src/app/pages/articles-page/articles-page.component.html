@@ -4,30 +4,39 @@
       {{ lang === 'en' ? 'All Articles' : 'جميع المقالات' }}
     </h2>
 
-    <div *ngIf="!articles?.length" class="text-center text-muted">
-      {{ lang === 'en' ? 'No articles available' : 'لا توجد مقالات حالياً' }}
-    </div>
+    <ng-container *ngIf="articles$ | async as articles">
+      <!-- No Articles -->
+      <div *ngIf="articles.length === 0" class="text-center text-muted">
+        {{ lang === 'en' ? 'No articles available' : 'لا توجد مقالات حالياً' }}
+      </div>
 
-    <div *ngIf="articles?.length" class="row g-4">
-      <div class="col-md-4" *ngFor="let article of articles">
-        <div class="card text-white bg-dark border-0 shadow-sm h-100">
-          <img
-            [src]="article.image || 'assets/default-article.png'"
-            class="card-img-top"
-            alt="Article Thumbnail"
-          />
-          <div class="card-body">
-            <h5 class="card-title">{{ article.title }}</h5>
-            <p class="card-text small">
-              {{ article.description }}
-            </p>
-            <a href="#" class="text-light text-decoration-none d-block mt-3">
-              {{ lang === 'en' ? 'Read more' : 'اقرأ المزيد' }} →
-            </a>
+      <!-- Articles Grid -->
+      <div *ngIf="articles.length > 0" class="row g-4 ">
+        <div class="col-md-4 " *ngFor="let article of articles">
+          <div class="card text-white  border-0 shadow-sm h-100 article-card mt-4">
+            <img
+              [src]="'default_image.png'"
+              class="card-img-top"
+              alt="Article Thumbnail"
+            />
+            <div class="card-body" [class.text-end]="lang === 'ar'">
+              <h5 class="card-title">{{ article.title[lang] }}</h5>
+              <p class="card-text small">{{ article.excerpt[lang] }}</p>
+
+              <!-- PDF download -->
+              <a
+                *ngIf="article.pdfUrl"
+                [href]="article.pdfUrl"
+                class="text-light text-decoration-none d-block mt-3"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ lang === 'en' ? 'Download File' : 'تحميل الملف' }} →
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </ng-container>
   </div>
 </section>
-

@@ -1,0 +1,65 @@
+<div class="article-editor">
+  <h2>{{ editingArticleId ? 'Edit Article' : 'Add New Article' }}</h2>
+
+  <form [formGroup]="articleForm" (ngSubmit)="saveArticle()">
+    <!-- Title -->
+    <div formGroupName="title">
+      <div class="form-group">
+        <label for="titleEn">Title (EN)</label>
+        <input id="titleEn" formControlName="en" />
+      </div>
+
+      <div class="form-group">
+        <label for="titleAr">Title (AR)</label>
+        <input id="titleAr" formControlName="ar" />
+      </div>
+    </div>
+
+    <!-- Excerpt -->
+    <div formGroupName="excerpt">
+      <div class="form-group">
+        <label for="excerptEn">Excerpt (EN)</label>
+        <textarea id="excerptEn" formControlName="en"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="excerptAr">Excerpt (AR)</label>
+        <textarea id="excerptAr" formControlName="ar"></textarea>
+      </div>
+    </div>
+
+    <!-- File -->
+    <div class="form-group">
+      <label for="pdfFile">PDF Attachment</label>
+      <input type="file" id="pdfFile" (change)="onPDFSelected($event)" accept=".pdf,.doc,.docx" />
+    </div>
+
+    <p *ngIf="articleForm.invalid" style="color: red;">
+      🚫 Form is invalid
+    </p>
+
+    <!-- Submit -->
+    <button type="submit" [disabled]="articleForm.invalid">
+      {{ editingArticleId ? 'Update Article' : 'Add Article' }}
+    </button>
+
+    <button type="button" *ngIf="editingArticleId" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+  <hr />
+
+  <h3>Existing Articles</h3>
+  <ul *ngIf="articles.length > 0">
+    <li *ngFor="let article of articles">
+      <strong>{{ article.title.en }}</strong> /
+      <em>{{ article.title.ar }}</em><br />
+      <small>{{ article.excerpt.en }}</small><br />
+      <small>{{ article.excerpt.ar }}</small><br />
+
+      <button (click)="editArticle(article, article.id!)">Edit</button>
+      <button (click)="deleteArticle(article.id!)">Delete</button>
+    </li>
+  </ul>
+
+  <p *ngIf="articles.length === 0">No articles found.</p>
+</div>

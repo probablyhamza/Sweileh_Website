@@ -1,0 +1,33 @@
+<div class="container py-4" [formGroup]="heroForm">
+  <h2>Edit Hero Section</h2>
+
+  <div class="mb-3" formGroupName="name">
+    <label class="form-label">Name (English)</label>
+    <input formControlName="en" class="form-control" />
+  </div>
+
+  <div class="mb-3" formGroupName="name">
+    <label class="form-label">Name (Arabic)</label>
+    <input formControlName="ar" class="form-control text-end" dir="rtl" />
+  </div>
+
+  <div class="mb-3" formGroupName="bio">
+    <label class="form-label">Bio (English)</label>
+    <textarea formControlName="en" class="form-control" rows="3"></textarea>
+  </div>
+
+  <div class="mb-3" formGroupName="bio">
+    <label class="form-label">Bio (Arabic)</label>
+    <textarea formControlName="ar" class="form-control text-end" rows="3" dir="rtl"></textarea>
+  </div>
+
+  <!-- <div class="mb-3">
+    <label class="form-label">Profile Picture</label>
+    <input type="file" class="form-control" (change)="onFileSelected($event)" />
+    <img *ngIf="imagePreviewUrl" [src]="imagePreviewUrl" alt="Preview" class="img-thumbnail mt-2" width="150" />
+  </div> -->
+
+  <button class="btn btn-primary" (click)="saveHero()" [disabled]="loading || heroForm.invalid">
+    {{ loading ? 'Saving...' : 'Save Changes' }}
+  </button>
+</div>

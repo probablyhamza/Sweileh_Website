@@ -2,38 +2,42 @@
   <div class="container">
     <h2 class="text-center fw-bold mb-4">{{ lang === 'en' ? heading.en : heading.ar }}</h2>
 
-    <div *ngIf="videoGroups.length" id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div
-          *ngFor="let group of videoGroups; let i = index"
-          class="carousel-item"
-          [class.active]="i === 0"
-        >
-          <div class="row g-3">
-            <div class="col-md-4" *ngFor="let video of group">
-              <div class="video-card position-relative overflow-hidden rounded shadow-sm">
-                <a [href]="getVideoUrl(video)" target="_blank" rel="noopener">
-                  <img
-                    [src]="getThumbnail(video)"
-                    class="img-fluid w-100"
-                    alt="YouTube Thumbnail"
-                  />
-                  <span class="custom-play-button">
-                    <i class="bi bi-play-fill"></i>
-                  </span>
-                </a>
+    @if (videoGroups.length) {
+      <div id="videoCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          @for (group of videoGroups; track group; let i = $index) {
+            <div
+              class="carousel-item"
+              [class.active]="i === 0"
+              >
+              <div class="row g-3">
+                @for (video of group; track video) {
+                  <div class="col-md-4">
+                    <div class="video-card position-relative overflow-hidden rounded shadow-sm">
+                      <a [href]="getVideoUrl(video)" target="_blank" rel="noopener">
+                        <img
+                          [src]="getThumbnail(video)"
+                          class="img-fluid w-100"
+                          alt="YouTube Thumbnail"
+                          />
+                          <span class="custom-play-button">
+                            <i class="bi bi-play-fill"></i>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  }
+                </div>
               </div>
-            </div>
+            }
           </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
         </div>
-      </div>
-
-      <button class="carousel-control-prev" type="button" data-bs-target="#videoCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#videoCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-      </button>
+      }
     </div>
-  </div>
-</section>
+  </section>

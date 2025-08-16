@@ -1,29 +1,33 @@
 import { Injectable } from '@angular/core';
-import { collection, Firestore, query,  } from 'firebase/firestore';
+import { Firestore, addDoc, collection, collectionData, deleteDoc, doc, getDocs, orderBy, query, updateDoc } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
+import { Article } from '../models/article';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class ArticleService {
+  private articlesRef;
 
-  constructor(private firestore: Firestore) { }
+  constructor(private firestore: Firestore) {
+    this.articlesRef = collection(this.firestore, 'articles');
+  }
 
-  getArticles(): Observable<any[]> {
-    const articlesRef = collection(this.firestore, 'articles');
-    // If collectionData is not available, use AngularFire or manually wrap onSnapshot
-    return new Observable<any[]>(subscriber => {
-      // Import getDocs if not already imported
-      import('firebase/firestore').then(({ getDocs }) => {
-      getDocs(articlesRef).then(snapshot => {
-        const articles = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-        }));
-        subscriber.next(articles);
-        subscriber.complete();
-      }).catch(error => subscriber.error(error));
-      });
-    });
+   
+
+  getArticles(): Observable<Article[]> {
+    return collectionData(this.articlesRef, { idField: 'id' }) as Observable<Article[]>;
+  }
+
+  addArticle(article: Article) {
+    return addDoc(this.articlesRef, article);
+  }
+
+  updateArticle(id: string, article: Partial<Article>) {
+    const articleDoc = doc(this.firestore, 'articles', id);
+    return updateDoc(articleDoc, article);
+  }
+
+  deleteArticle(id: string) {
+    const articleDoc = doc(this.firestore, 'articles', id);
+    return deleteDoc(articleDoc);
   }
 }

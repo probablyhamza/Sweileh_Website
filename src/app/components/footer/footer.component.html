@@ -1,20 +1,21 @@
 <footer
   class="footer-section py-4 text-white"
   [attr.dir]="lang === 'ar' ? 'rtl' : 'ltr'"
->
+  >
   <div class="container text-center">
     <!-- Centered Social Icons -->
     <div class="d-flex justify-content-center gap-4 mb-3">
-      <a
-        *ngFor="let social of socialLinks"
-        [href]="social.url"
-        target="_blank"
-        rel="noopener"
-        [attr.aria-label]="social.name"
-        class="social-icon"
-      >
-        <i [class]="social.icon"></i>
-      </a>
+      @for (social of socialLinks; track social) {
+        <a
+          [href]="social.url"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="social.name"
+          class="social-icon"
+          >
+          <i [class]="social.icon"></i>
+        </a>
+      }
     </div>
 
     <!-- Copyright -->
