@@ -1,35 +1,29 @@
-
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { LanguageServiceService } from '../../services/language-service.service';
-
-
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterModule],
+  imports: [RouterModule, CommonModule],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
+  isScrolled = false;
 
   constructor(public langService: LanguageServiceService) {}
 
-  
   navLinks = {
-     en: [
+    en: [
       { label: 'Home', path: '#home' },
-      
       { label: 'Articles', path: '#articles' },
       { label: 'Videos', path: '#videos' },
-      
     ],
     ar: [
-      { label: 'الرئيسية', path: '/' },
-      
+      { label: 'الرئيسية', path: '#home' },
       { label: 'المقالات', path: '#articles' },
       { label: 'الفيديوهات', path: '#videos' },
-      
     ]
   };
 
@@ -42,15 +36,20 @@ export class NavbarComponent {
   }
 
   scrollToSection(id: string): void {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-     const navbar = document.querySelector('.navbar-collapse');
-    if (navbar?.classList.contains('show')) {
-      navbar.classList.remove('show');
+      const navbar = document.querySelector('.navbar-collapse');
+      if (navbar?.classList.contains('show')) {
+        navbar.classList.remove('show');
+      }
     }
   }
-}
 
+  // detect scrolling
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 50;
+  }
 }

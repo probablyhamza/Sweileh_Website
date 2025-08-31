@@ -13,7 +13,8 @@ import { Observable } from 'rxjs';
 })
 export class HeroComponent implements OnInit {
   heroData: any = {};
-  public lang$!: Observable<'en' | 'ar'>; // ✅ reactive language stream
+  public lang$!: Observable<'en' | 'ar'>;
+  isCollapsed = false;
 
   constructor(
     private heroService: HeroService,
@@ -21,17 +22,16 @@ export class HeroComponent implements OnInit {
   ) {}
 
   async ngOnInit() {
-    // Subscribe to the reactive language stream
     this.lang$ = this.langService.lang$;
-
-    // Fetch data from Firestore
     const fetchedData = await this.heroService.getHeroData();
+    if (fetchedData) this.heroData = fetchedData;
+  }
 
-    if (fetchedData) {
-      this.heroData = fetchedData;
-    }
+  get currentLang() {
+    return this.langService.getLang();
+  }
 
-    console.log('[Component Hero Data]', this.heroData);
-    console.log('[Component Hero Data]', JSON.stringify(this.heroData, null, 2));
+  toggleCollapse() {
+    this.isCollapsed = !this.isCollapsed;
   }
 }

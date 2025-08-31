@@ -1,38 +1,23 @@
-<section id="Home" class="hero-section d-flex align-items-center py-5 bg-light">
-  <div class="container">
-
-    <!-- Arabic layout -->
-    <div *ngIf="(lang$ | async) === 'ar'; else englishTemplate" class="row align-items-center g-5 flex-row-reverse">
-      <div class="col-lg-6 text-end">
-        <h1 class="display-4 fw-bold mb-3">
-          {{ heroData?.name?.ar }}
-        </h1>
-        <p class="lead text-muted mb-4">
-          {{ heroData?.bio?.ar }}
-        </p>
-      </div>
-      <div class="col-lg-6 text-center">
-        <img [src]="'dr-mohammad.png'" alt="Profile Picture" class="img-fluid rounded-circle shadow-sm hero-img"/>
-
-      </div>
+<section 
+  id="home" 
+  class="hero-section"
+  [ngClass]="{ 'flipped-bg': (lang$ | async) === 'ar' }"
+>
+  <div class="container h-100 d-flex align-items-center">
+    <!-- Arabic Layout -->
+    <div *ngIf="(lang$ | async) === 'ar'; else englishTemplate" class="text-box text-end">
+      <h1 class="hero-title">{{ heroData?.name?.ar }}</h1>
+      <p class="hero-bio">{{ heroData?.bio?.ar }}</p>
+      <a [href]="'resume-ar.pdf'" target="_blank" class="resume-btn">السيرة الذاتية</a>
     </div>
 
-    <!-- English layout -->
+    <!-- English Layout -->
     <ng-template #englishTemplate>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6 text-start">
-          <h1 class="display-4 fw-bold mb-3">
-            {{ heroData?.name?.en }}
-          </h1>
-          <p class="lead text-muted mb-4">
-            {{ heroData?.bio?.en}}
-          </p>
-        </div>
-        <div class="col-lg-6 text-center">
-          <img [src]="'dr-mohammad.png'" alt="Profile Picture" class="img-fluid rounded-circle shadow-sm hero-img"/>
-        </div>
+      <div class="text-box text-start">
+        <h1 class="hero-title">{{ heroData?.name?.en }}</h1>
+        <p class="hero-bio">{{ heroData?.bio?.en }}</p>
+        <a [href]="'resume-en.pdf'" target="_blank" class="resume-btn">Resume</a>
       </div>
     </ng-template>
-
   </div>
 </section>
