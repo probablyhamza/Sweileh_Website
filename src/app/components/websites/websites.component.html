@@ -1,0 +1,16 @@
+<section class="related-websites">
+  <div class="carousel-container">
+    <div 
+      class="carousel-track"
+      [style.transform]="'translateX(-' + (currentIndex * (100 / itemsPerView)) + '%)'"
+    >
+      @for (site of relatedSites; track site.name) {
+        <div class="carousel-item">
+          <a [href]="site.url" target="_blank" rel="noopener">
+            <img [src]="site.logo" [alt]="site.name" />
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
