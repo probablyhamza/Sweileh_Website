@@ -1,0 +1,13 @@
+<div class="article-container" *ngIf="article$ | async as article; else loading">
+  <div class="article-header">
+    <h1 class="article-title">{{ article.title }}</h1>
+    <p class="article-meta">Published on {{ article.createdAt.toDate() | date: 'fullDate' }}</p>
+  </div>
+  <img class="article-banner" [src]="article.thumbnailUrl" [alt]="article.title" />
+  <div class="article-content" [innerHTML]="article.content">
+    </div>
+</div>
+
+<ng-template #loading>
+  <p>Loading article...</p>
+</ng-template>

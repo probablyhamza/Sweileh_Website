@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-websites',
   imports: [CommonModule],
   templateUrl: './websites.component.html',
-  styleUrl: './websites.component.scss'
+  styleUrls: ['./websites.component.scss']
 })
-export class WebsitesComponent {
+export class WebsitesComponent implements OnInit, OnDestroy {
   relatedSites = [
     { name: 'Google', url: 'https://www.google.com', logo: '/logos/google.png' },
     { name: 'YouTube', url: 'https://www.youtube.com', logo: '/logos/dib.png' },
@@ -18,13 +18,11 @@ export class WebsitesComponent {
 
   currentIndex = 0;
   itemsPerView = 2; // show 2 logos at once
-  
+
   private intervalId: any;
 
   ngOnInit() {
-    this.intervalId = setInterval(() => {
-      this.nextSlide();
-    }, 3000);
+    this.intervalId = setInterval(() => this.nextSlide(), 3000);
   }
 
   ngOnDestroy() {
@@ -34,7 +32,10 @@ export class WebsitesComponent {
   nextSlide() {
     const maxIndex = this.relatedSites.length - this.itemsPerView;
     this.currentIndex = (this.currentIndex + 1) > maxIndex ? 0 : this.currentIndex + 1;
-    
   }
 
+  // trackBy improves ngFor performance
+  trackByName(index: number, item: any) {
+    return item.name;
+  }
 }

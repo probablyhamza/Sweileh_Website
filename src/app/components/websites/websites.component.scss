@@ -1,22 +1,22 @@
 .related-websites {
   display: flex;
   justify-content: center;
-  padding: 2rem 0;
+  padding: 1rem 0;
   background: #f9f9f9;
 
   .carousel-container {
-    width: 400px;       /* container width */
-    overflow: hidden;   /* hide extra items */
+    width: 400px;
+    overflow: hidden;
   }
 
   .carousel-track {
     display: flex;
     transition: transform 0.3s ease-in-out;
-    width: calc(50% * 5); /* 50% per item * total items */
+    /* track width will be set inline from template using style.width.% binding */
   }
 
   .carousel-item {
-    flex: 0 0 50%;      /* 2 items per view */
+    flex: 1 0 50%;      /* 2 items per view */
     display: flex;
     justify-content: center;
     align-items: center;

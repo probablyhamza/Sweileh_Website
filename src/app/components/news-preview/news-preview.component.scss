@@ -1,0 +1,111 @@
+/* src/app/components/news-preview/news-preview.component.scss */
+
+// Import your project's variables (colors, fonts, etc.)
+// @import 'styles/variables';
+
+:host {
+  display: block;
+  font-family: 'Poppins', sans-serif; // Example font
+}
+
+.news-preview-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+.btn-all-news {
+  background: none;
+  border: 1px solid #007bff;
+  color: #007bff;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  i {
+    margin-left: 0.5rem;
+  }
+
+  &:hover {
+    background-color: #007bff;
+    color: #fff;
+  }
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.news-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.card-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .news-card:hover & img {
+    transform: scale(1.05);
+  }
+}
+
+.card-content {
+  padding: 1.25rem;
+
+  .timestamp {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+  }
+
+  .title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+    color: #222;
+  }
+
+  .summary {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+  }
+}

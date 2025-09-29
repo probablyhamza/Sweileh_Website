@@ -1,16 +1,20 @@
 <section class="related-websites">
   <div class="carousel-container">
-    <div 
+    <!-- set track width dynamically: (totalItems / itemsPerView) * 100 (%) -->
+    <div
       class="carousel-track"
-      [style.transform]="'translateX(-' + (currentIndex * (100 / itemsPerView)) + '%)'"
+      [style.width.%]="(relatedSites.length / itemsPerView) * 100"
+      [style.transform]="'translateX(-' + (currentIndex * (100 / relatedSites.length)) + '%)'"
     >
-      @for (site of relatedSites; track site.name) {
-        <div class="carousel-item">
-          <a [href]="site.url" target="_blank" rel="noopener">
-            <img [src]="site.logo" [alt]="site.name" />
-          </a>
-        </div>
-      }
+      <div
+        class="carousel-item"
+        *ngFor="let site of relatedSites; trackBy: trackByName"
+        [style.flex]="'0 0 ' + (100 / itemsPerView) + '%'"
+      >
+        <a [href]="site.url" target="_blank" rel="noopener">
+          <img [src]="site.logo" [alt]="site.name" />
+        </a>
+      </div>
     </div>
   </div>
 </section>

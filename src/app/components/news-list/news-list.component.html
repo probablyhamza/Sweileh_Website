@@ -1,0 +1,14 @@
+<div class="news-list">
+  <h2>All News</h2>
+  <div *ngFor="let n of news" class="news-item">
+    <img [src]="n.thumbnailUrl" alt="news image" />
+    <div>
+      <h3>{{ n.title }}</h3>
+      <p>{{ n.content | slice:0:200 }}...</p>
+      <a [routerLink]="['/news', n.id]">Read more</a>
+    </div>
+  </div>
+
+  <button (click)="loadNews()" *ngIf="lastDoc && !loading">Load More</button>
+  <p *ngIf="loading">Loading...</p>
+</div>

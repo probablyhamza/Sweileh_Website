@@ -1,0 +1,31 @@
+<section class="news-preview-container">
+  <div class="header">
+    <h2>Latest News</h2>
+    <button class="btn-all-news" (click)="seeAllNews()">
+      See All News <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <div class="news-grid" *ngIf="recentNews$ | async as newsList; else loading">
+    <div
+      *ngFor="let article of newsList"
+      class="news-card"
+      (click)="navigateToArticle(article.id)"
+      tabindex="0"
+      (keydown.enter)="navigateToArticle(article.id)">
+
+      <div class="card-image">
+        <img [src]="article.thumbnailUrl" [alt]="article.title" />
+      </div>
+      <div class="card-content">
+        <p class="timestamp">{{ article.createdAt.toDate() | date: 'mediumDate' }}</p>
+        <h3 class="title">{{ article.title }}</h3>
+        <p class="summary">{{ article.summary }}</p>
+      </div>
+
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <p>Loading news...</p> </ng-template>
+</section>
