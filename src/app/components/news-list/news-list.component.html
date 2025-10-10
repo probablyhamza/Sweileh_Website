@@ -1,14 +1,11 @@
-<div class="news-list">
-  <h2>All News</h2>
-  <div *ngFor="let n of news" class="news-item">
-    <img [src]="n.thumbnailUrl" alt="news image" />
-    <div>
-      <h3>{{ n.title }}</h3>
-      <p>{{ n.content | slice:0:200 }}...</p>
-      <a [routerLink]="['/news', n.id]">Read more</a>
+<div class="news-grid">
+    <div class="news-card" *ngFor="let n of items">
+      <img class="news-img" [src]="n.imageUrl" [alt]="n.title" />
+      <div class="news-body">
+        <h3 class="news-title">{{ n.title }}</h3>
+        <div class="news-date">{{ n.date | date:'fullDate' }}</div>
+        <p class="news-snippet">{{ n.details | slice:0:180 }}<span *ngIf="n.details.length > 180">…</span></p>
+        <!-- لو عندك صفحة تفاصيل: <a [routerLink]="['/news', n.id]" class="btn-link">اقرأ المزيد</a> -->
+      </div>
     </div>
   </div>
-
-  <button (click)="loadNews()" *ngIf="lastDoc && !loading">Load More</button>
-  <p *ngIf="loading">Loading...</p>
-</div>

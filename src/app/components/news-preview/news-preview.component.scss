@@ -1,111 +1,165 @@
-/* src/app/components/news-preview/news-preview.component.scss */
+// /* src/app/components/news-preview/news-preview.component.scss */
 
-// Import your project's variables (colors, fonts, etc.)
-// @import 'styles/variables';
+// // Import your project's variables (colors, fonts, etc.)
+// // @import 'styles/variables';
 
-:host {
-  display: block;
-  font-family: 'Poppins', sans-serif; // Example font
-}
+// :host {
+//   display: block;
+//   font-family: 'Poppins', sans-serif; // Example font
+// }
 
-.news-preview-container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
+// .news-preview-container {
+//   max-width: 1200px;
+//   margin: 2rem auto;
+//   padding: 0 1rem;
+// }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #f0f0f0;
-  padding-bottom: 0.5rem;
+// .header {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   margin-bottom: 1.5rem;
+//   border-bottom: 2px solid #f0f0f0;
+//   padding-bottom: 0.5rem;
 
-  h2 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: #333;
+//   h2 {
+//     font-size: 1.8rem;
+//     font-weight: 600;
+//     color: #333;
+//   }
+// }
+
+// .btn-all-news {
+//   background: none;
+//   border: 1px solid #007bff;
+//   color: #007bff;
+//   padding: 0.5rem 1rem;
+//   border-radius: 20px;
+//   cursor: pointer;
+//   font-weight: 500;
+//   transition: all 0.3s ease;
+
+//   i {
+//     margin-left: 0.5rem;
+//   }
+
+//   &:hover {
+//     background-color: #007bff;
+//     color: #fff;
+//   }
+// }
+
+// .news-grid {
+//   display: grid;
+//   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+//   gap: 1.5rem;
+// }
+
+// .news-card {
+//   background-color: #fff;
+//   border-radius: 12px;
+//   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+//   overflow: hidden;
+//   cursor: pointer;
+//   transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+//   &:hover {
+//     transform: translateY(-8px);
+//     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+//   }
+// }
+
+// .card-image {
+//   width: 100%;
+//   height: 200px;
+//   overflow: hidden;
+
+//   img {
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//     transition: transform 0.4s ease;
+//   }
+
+//   .news-card:hover & img {
+//     transform: scale(1.05);
+//   }
+// }
+
+// .card-content {
+//   padding: 1.25rem;
+
+//   .timestamp {
+//     font-size: 0.8rem;
+//     color: #888;
+//     margin-bottom: 0.5rem;
+//   }
+
+//   .title {
+//     font-size: 1.15rem;
+//     font-weight: 600;
+//     margin: 0 0 0.5rem 0;
+//     line-height: 1.4;
+//     color: #222;
+//   }
+
+//   .summary {
+//     font-size: 0.95rem;
+//     color: #666;
+//     line-height: 1.6;
+//   }
+// }
+
+// /* نفس التنسيق العام، ممكن زيادة الهوامش هنا */
+// .news-section {
+//   .section-header {
+//     margin-bottom: 1rem;
+//   }
+// }
+
+.news-section {
+  margin: 2rem 0;
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+
+    h2 { margin: 0; font-weight: 800; font-size: 1.6rem; color: #1f1f1f; }
   }
-}
 
-.btn-all-news {
-  background: none;
-  border: 1px solid #007bff;
-  color: #007bff;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.3s ease;
-
-  i {
-    margin-left: 0.5rem;
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
   }
 
-  &:hover {
-    background-color: #007bff;
-    color: #fff;
-  }
-}
+  .news-card {
+    background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04); display: flex; flex-direction: column;
 
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
+    .thumb {
+      position: relative; display: block; line-height: 0; // remove gaps
+      img { width: 100%; height: 170px; object-fit: cover; display: block; }
+      .date-badge {
+        position: absolute; right: .75rem; top: .75rem;
+        background: #28225e; color: #fff; padding: .25rem .5rem; border-radius: .5rem;
+        font-size: .8rem;
+      }
+    }
 
-.news-card {
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-  }
-}
-
-.card-image {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .news-card:hover & img {
-    transform: scale(1.05);
-  }
-}
-
-.card-content {
-  padding: 1.25rem;
-
-  .timestamp {
-    font-size: 0.8rem;
-    color: #888;
-    margin-bottom: 0.5rem;
-  }
-
-  .title {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 0 0 0.5rem 0;
-    line-height: 1.4;
-    color: #222;
-  }
-
-  .summary {
-    font-size: 0.95rem;
-    color: #666;
-    line-height: 1.6;
+    .content {
+      padding: .9rem;
+      .title {
+        margin: 0 0 .35rem; font-weight: 700; font-size: 1.05rem; line-height: 1.4;
+        a { color: #222; text-decoration: none; &:hover { text-decoration: underline; } }
+      }
+      .excerpt { margin: 0 0 .75rem; color: #444; line-height: 1.7; font-size: .95rem; }
+      .meta {
+        display: flex; align-items: center; gap: .75rem; font-size: .85rem; color: #666;
+        .read-more { margin-inline-start: auto; color: #0d6efd; text-decoration: none;
+          &:hover { text-decoration: underline; }
+        }
+      }
+    }
   }
 }

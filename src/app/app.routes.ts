@@ -24,6 +24,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/news-list/news-list.component').then((m) => m.NewsListComponent)
   },
+   { path: 'news/:id', loadComponent: () => import('./pages/news-detail/news-detail.component').then(m => m.NewsDetailComponent) },
   // 🔹 Single article page
   { path: 'news/:id', component: NewsDetailComponent },
   {
