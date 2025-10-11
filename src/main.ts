@@ -9,6 +9,7 @@ import { bootstrapApplication, provideClientHydration } from '@angular/platform-
 import { provideRouter } from '@angular/router';
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
+import { appConfig } from './app/app.config';
 
 import { LOCALE_ID } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
@@ -17,7 +18,7 @@ registerLocaleData(localeAr);
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes),
+    ...(appConfig.providers ?? []),
     provideClientHydration(),
     { provide: LOCALE_ID, useValue: 'ar-JO' },
   ],

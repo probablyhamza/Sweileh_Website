@@ -3,11 +3,14 @@ import { CommonModule } from '@angular/common';
 import { LanguageServiceService } from '../../services/language-service.service';
 import { HeroService } from '../../services/hero.service';
 import { Observable } from 'rxjs';
+import { Firestore } from '@angular/fire/firestore';
+import { Storage } from '@angular/fire/storage';
 
 @Component({
   selector: 'app-hero',
-  standalone: true, // Add this if you're using standalone components
+  standalone: true,
   imports: [CommonModule],
+  providers: [HeroService],
   templateUrl: './hero.component.html',
   styleUrls: ['./hero.component.scss']
 })
