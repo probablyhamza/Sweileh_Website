@@ -34,20 +34,20 @@
 
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { NewsService } from '../../services/news.service';
 
 @Component({
   selector: 'app-news-list',
   standalone: true,
-  imports: [CommonModule],
-  template: `
-  
-  `,
-  styles: [`
-   
-  `]
+  imports: [CommonModule, RouterModule],
+  templateUrl: './news-list.component.html',
+  styleUrls: ['./news-list.component.scss']
 })
 export class NewsListComponent {
   private news = inject(NewsService);
+  // بتجيب كل الأخبار مرتبة تنازليًا حسب التاريخ (من الـ shim items())
   get items() { return this.news.items(); }
 }
+  // get items() { return this.news.items().sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()); }
+//   get items() { return this.news.items().sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()); }              

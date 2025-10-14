@@ -1,37 +1,87 @@
+<!-- قائمة الأخبار + حذف فردي/متعدد -->
 <div class="card p-4 mb-4 shadow-sm">
-    <h4 class="mb-3">إضافة خبر</h4>
-
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
-      <div class="mb-3">
-        <label class="form-label">عنوان الخبر</label>
-        <input class="form-control" type="text" formControlName="title" placeholder="اكتب العنوان" />
-        <small class="text-danger" *ngIf="form.controls.title.invalid && form.controls.title.touched">العنوان مطلوب</small>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">التاريخ</label>
-        <input class="form-control" type="date" formControlName="date" />
-        <small class="text-danger" *ngIf="form.controls.date.invalid && form.controls.date.touched">التاريخ مطلوب</small>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">التفاصيل</label>
-        <textarea class="form-control" rows="6" formControlName="details" placeholder="اكتب التفاصيل..."></textarea>
-        <small class="text-danger" *ngIf="form.controls.details.invalid && form.controls.details.touched">التفاصيل مطلوبة</small>
-      </div>
-
-      <div class="mb-3">
-        <label class="form-label">الصورة</label>
-        <input class="form-control" type="file" accept="image/*" (change)="onFile($event)" />
-        <div class="mt-2" *ngIf="imagePreview()">
-          <img [src]="imagePreview()" alt="preview" style="max-width:220px; border-radius:10px; border:1px solid #eee" />
-        </div>
-        <small class="text-muted" *ngIf="!imagePreview()">حمّل صورة الخبر (مطلوب)</small>
-      </div>
-
-      <div class="d-flex gap-2">
-        <button class="btn btn-primary" type="submit" [disabled]="form.invalid || !imagePreview()">حفظ</button>
-        <button class="btn btn-light" type="button" (click)="reset()">تفريغ</button>
-      </div>
-    </form>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">كل الأخبار</h4>
+    <div class="d-flex align-items-center gap-2" *ngIf="items().length">
+      <span class="text-muted small">عدد الأخبار: {{ items().length }}</span>
+      <button class="btn btn-outline-secondary btn-sm" (click)="clearSelection()" [disabled]="!selectedCount()">
+        إلغاء التحديد
+      </button>
+      <button class="btn btn-danger btn-sm" (click)="deleteSelected()" [disabled]="!selectedCount()">
+        حذف المحدد ({{ selectedCount() }})
+      </button>
+    </div>
   </div>
+
+  <ng-container *ngIf="items().length; else noNews">
+    <div
+      *ngFor="let n of items(); trackBy: trackById"
+      class="border rounded p-2 mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <input type="checkbox"
+               class="form-check-input"
+               [checked]="isSelected(n.id)"
+               (change)="toggleSelect(n.id, $any($event.target).checked)" />
+        <div>
+          <div class="fw-semibold">{{ n.title }}</div>
+          <div class="text-muted small">{{ n.publishedAt | date:'mediumDate' }}</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-light btn-sm" [routerLink]="['/news', n.id]">اقرأ</a>
+        <button class="btn btn-danger btn-sm" (click)="deleteNews(n.id)">حذف</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #noNews>
+    <div class="text-muted">لا يوجد أخبار بعد.</div>
+  </ng-template>
+</div>
+
+<!-- نموذج إضافة خبر -->
+<div class="card p-4 mb-4 shadow-sm">
+  <h4 class="mb-3">إضافة خبر</h4>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="mb-3">
+      <label class="form-label">عنوان الخبر</label>
+      <input class="form-control" type="text" formControlName="title" placeholder="اكتب العنوان" />
+      <small class="text-danger" *ngIf="form.controls.title.invalid && form.controls.title.touched">
+        العنوان مطلوب
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">التاريخ</label>
+      <input class="form-control" type="date" formControlName="date" />
+      <small class="text-danger" *ngIf="form.controls.date.invalid && form.controls.date.touched">
+        التاريخ مطلوب
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">التفاصيل</label>
+      <textarea class="form-control" rows="6" formControlName="details" placeholder="اكتب التفاصيل..."></textarea>
+      <small class="text-danger" *ngIf="form.controls.details.invalid && form.controls.details.touched">
+        التفاصيل مطلوبة
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">الصورة</label>
+      <input class="form-control" type="file" accept="image/*" (change)="onFile($event)" />
+      <div class="mt-2" *ngIf="imagePreview()">
+        <img [src]="imagePreview()" alt="preview" style="max-width:220px; border-radius:10px; border:1px solid #eee" />
+      </div>
+      <small class="text-muted" *ngIf="!imagePreview()">حمّل صورة الخبر (مطلوب)</small>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" type="submit" [disabled]="form.invalid || !imagePreview()">حفظ</button>
+      <button class="btn btn-light" type="button" (click)="reset()">تفريغ</button>
+    </div>
+  </form>
+</div>

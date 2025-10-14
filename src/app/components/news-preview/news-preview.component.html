@@ -30,28 +30,35 @@
     <p>Loading news...</p> </ng-template>
 </section> -->
 
-<section class="news-section" dir="rtl" aria-label="الأخبار">
-  <div class="section-header">
-    <h2>الأخبار</h2>
-  </div>
-
-  <div class="news-grid">
-    <article class="news-card" *ngFor="let n of latest$ | async">
-      <a class="thumb" [routerLink]="['/news', n.id]" [attr.aria-label]="n.title">
-        <img [src]="n.imageUrl" [alt]="n.title" />
-        <span class="date-badge">{{ n.publishedAt | date:'d MMMM y' }}</span>
+<section class="news-preview" dir="rtl" aria-label="الأخبار">
+  <div class="wrap">
+    <div class="header">
+      <h2 class="title">الأخبار</h2>
+      <a class="btn-all" [routerLink]="['/news']" aria-label="عرض كل الأخبار">
+        عرض الكل
+        <span class="chev" aria-hidden="true">›</span>
       </a>
+    </div>
 
-      <div class="content">
-        <h3 class="title">
-          <a [routerLink]="['/news', n.id]">{{ n.title }}</a>
-        </h3>
-        <p class="excerpt">{{ n.excerpt }}</p>
-        <div class="meta">
-          <span class="meta-date">{{ n.publishedAt | date:'d MMMM y' }}</span>
-          <a class="read-more" [routerLink]="['/news', n.id]">اقرأ المزيد</a>
+    <div class="grid" *ngIf="latest$ | async as latest; else loading">
+      <article class="card" *ngFor="let n of latest" [routerLink]="['/news', n.id]" tabindex="0" aria-label="تفاصيل الخبر">
+        <div class="thumb">
+          <img [src]="n.imageUrl" [alt]="n.title" />
+          <span class="date">{{ n.publishedAt | date:'d MMMM y' }}</span>
         </div>
-      </div>
-    </article>
+        <div class="body">
+          <h3 class="card-title">{{ n.title }}</h3>
+          <p class="excerpt">{{ n.excerpt }}</p>
+          <div class="meta">
+            <span class="meta-date">{{ n.publishedAt | date:'d MMMM y' }}</span>
+            <span class="read-more">اقرأ المزيد</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #loading>
+      <div class="loading">جاري تحميل الأخبار…</div>
+    </ng-template>
   </div>
 </section>

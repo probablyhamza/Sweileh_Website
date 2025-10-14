@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import {
-  getStorage,
   ref,
   uploadBytes,
-  getDownloadURL
+  getDownloadURL,
+  Storage
 } from '@angular/fire/storage';
 
 @Injectable({ providedIn: 'root' })
 export class UploadService {
-  storage = getStorage();
+
+  constructor(private storage: Storage) {}
 
   async uploadFile(file: File, path: string): Promise<string> {
     const fileRef = ref(this.storage, path);

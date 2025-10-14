@@ -1,8 +1,130 @@
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
-    .news-card{background:#fff;border:1px solid #eee;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-    .news-img{width:100%;height:200px;object-fit:cover}
-    .news-body{padding:1rem}
-    .news-title{font-size:1.1rem;margin:0 0 .25rem;font-weight:700}
-    .news-date{font-size:.9rem;color:#666;margin-bottom:.5rem}
-    .news-snippet{margin:0}
-    .btn-link{display:inline-block;margin-top:.5rem}
+// قريب من news-preview للحفاظ على هوية التصميم
+.news-list {
+  padding: 2rem 0;
+
+  .wrap {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 1.25rem;
+
+    .title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: #1f1f1f;
+      letter-spacing: .2px;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 26px rgba(0,0,0,.08);
+    }
+
+    .thumb {
+      position: relative;
+      display: block;
+      line-height: 0;
+
+      img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .date {
+        position: absolute;
+        inset-inline-end: .75rem;
+        inset-block-start: .75rem;
+        background: #28225e;
+        color: #fff;
+        padding: .25rem .55rem;
+        border-radius: .5rem;
+        font-size: .8rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
+      }
+    }
+
+    .body {
+      padding: 1rem;
+
+      .card-title {
+        margin: 0 0 .35rem;
+        font-weight: 700;
+        font-size: 1.1rem;
+        line-height: 1.45;
+
+        a {
+          color: #222;
+          text-decoration: none;
+
+          &:hover { text-decoration: underline; }
+        }
+      }
+
+      .excerpt {
+        margin: 0 0 .8rem;
+        color: #444;
+        line-height: 1.7;
+        font-size: .95rem;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        font-size: .9rem;
+        color: #666;
+
+        .read-more {
+          margin-inline-start: auto;
+          color: #0d6efd;
+          font-weight: 600;
+          text-decoration: none;
+
+          &:hover { text-decoration: underline; }
+        }
+      }
+    }
+  }
+
+  .empty {
+    text-align: center;
+    color: #666;
+    padding: 2rem 0;
+    border: 1px dashed #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+  }
+}

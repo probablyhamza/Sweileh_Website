@@ -46,12 +46,12 @@ import { RouterModule } from '@angular/router';
   styleUrls: ['./news-preview.component.scss']
 })
 export class NewsPreviewComponent implements OnInit {
-  latest$!: Observable<NewsItem[]>;  // ← بدّلناها لآخر 3
+  latest$!: Observable<NewsItem[]>;
 
   constructor(private newsService: NewsService) {}
 
   ngOnInit() {
-    // آخر 3 أخبار فقط (مرتبة تنازليًا حسب التاريخ)
+    // عرض آخر 3 أخبار فقط
     this.latest$ = this.newsService.latest$(3);
   }
 }

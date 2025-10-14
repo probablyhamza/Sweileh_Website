@@ -1,11 +1,37 @@
-<div class="news-grid">
-    <div class="news-card" *ngFor="let n of items">
-      <img class="news-img" [src]="n.imageUrl" [alt]="n.title" />
-      <div class="news-body">
-        <h3 class="news-title">{{ n.title }}</h3>
-        <div class="news-date">{{ n.date | date:'fullDate' }}</div>
-        <p class="news-snippet">{{ n.details | slice:0:180 }}<span *ngIf="n.details.length > 180">…</span></p>
-        <!-- لو عندك صفحة تفاصيل: <a [routerLink]="['/news', n.id]" class="btn-link">اقرأ المزيد</a> -->
-      </div>
+<section class="news-list" dir="rtl" aria-label="كل الأخبار">
+  <div class="wrap">
+    <div class="header">
+      <h2 class="title">كل الأخبار</h2>
     </div>
+
+    @if (items && items.length) {
+      <div class="grid">
+        @for (n of items; track n.id) {
+          <article class="card">
+            <a class="thumb" [routerLink]="['/news', n.id]" [attr.aria-label]="n.title">
+              <img [src]="n.imageUrl" [alt]="n.title" />
+              <span class="date">{{ n.publishedAt | date:'d MMMM y' }}</span>
+            </a>
+
+            <div class="body">
+              <h3 class="card-title">
+                <a [routerLink]="['/news', n.id]">{{ n.title }}</a>
+              </h3>
+
+              <p class="excerpt">
+                {{ n.excerpt | slice:0:180 }}<span @if(n.excerpt?.length > 180)>…</span>
+              </p>
+
+              <div class="meta">
+                <span class="meta-date">{{ n.publishedAt | date:'fullDate' }}</span>
+                <a class="read-more" [routerLink]="['/news', n.id]">اقرأ المزيد</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty">لا توجد أخبار لعرضها حاليًا.</div>
+    }
   </div>
+</section>
